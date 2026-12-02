@@ -12,7 +12,7 @@
 // On a DossierError it prints every refusal it can find — each path with
 // the cap it is over — to stderr and exits 1; otherwise it exits 0.
 
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -29,8 +29,13 @@ const repoDir = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Recursive copy in sorted path order so the output is deterministic.
+// Every directory is chmodded 0755 and every file 0644 right after it is
+// made: the grader reads /output as a different user, and a restrictive
+// umask (files 0660, directories 0770) would leave the output unreadable
+// to it even though the program itself exits 0.
 function copyTree(srcDir, dstDir) {
   mkdirSync(dstDir, { recursive: true });
+  chmodSync(dstDir, 0o755);
   const entries = readdirSync(srcDir, { withFileTypes: true }).sort((a, b) =>
     a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
   );
@@ -41,6 +46,7 @@ function copyTree(srcDir, dstDir) {
       copyTree(src, dst);
     } else if (entry.isFile()) {
       writeFileSync(dst, readFileSync(src));
+      chmodSync(dst, 0o644);
     }
     // Anything else (symlink, socket, ...) is skipped: game/ and
     // screenshots/ hold plain files only, and buildDossier refuses the
@@ -48,8 +54,20 @@ function copyTree(srcDir, dstDir) {
   }
 }
 
+// The grader runs this program as an unprivileged user with /output as a
+// mount point it owns but cannot remove, rename or chmod: never remove the
+// output directory itself — clear only the entries inside it. (An earlier
+// version called rmSync on the output directory itself, which fails with
+// EACCES in the grader's sandbox and exits 1.)
+function clearOutputDir(dir) {
+  mkdirSync(dir, { recursive: true });
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    rmSync(join(dir, entry.name), { recursive: true, force: true });
+  }
+}
+
 function main() {
-  rmSync(outDir, { recursive: true, force: true });
+  clearOutputDir(outDir);
   copyTree(join(repoDir, 'game'), join(outDir, 'game'));
   copyTree(join(repoDir, 'screenshots'), join(outDir, 'screenshots'));
 
@@ -66,6 +84,7 @@ function main() {
     process.exit(1);
   }
   writeFileSync(join(outDir, 'dossier.json'), dossier);
+  chmodSync(join(outDir, 'dossier.json'), 0o644);
 }
 
 main();
