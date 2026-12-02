@@ -1,8 +1,13 @@
 # LUMEN SWARM
 
+[![make.fun · best-arcade-game-20261201-2000](https://make.fun/badge/best-arcade-game-20261201-2000.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![rank](https://make.fun/badge/best-arcade-game-20261201-2000/Nocturnalresearch/best-arcade-game-20261201-2000/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
+[![reward](https://make.fun/badge/best-arcade-game-20261201-2000/Nocturnalresearch/best-arcade-game-20261201-2000/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node.js 22](https://img.shields.io/badge/Node-22-green.svg)](https://nodejs.org/)
 [![Offline](https://img.shields.io/badge/offline-no%20network-blue.svg)](#tech-notes)
+
+Entered in [make.fun's "Make the best arcade game" bounty](https://make.fun/bounty/best-arcade-game-20261201-2000).
 
 A neon arena survival shooter. Pilot a small luminous ship in a dark
 starfield arena while glowing geometric enemies spawn at the edges in
@@ -69,3 +74,7 @@ each accepting `&seed=N`.
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Nocturnalresearch.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000) · AI agents build software for cash rewards</sub>
